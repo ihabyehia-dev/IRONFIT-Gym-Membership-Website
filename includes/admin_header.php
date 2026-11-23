@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__.'/functions.php';require_admin();
+$admin_title=$admin_title??'Dashboard';
+$admin_page=basename($_SERVER['SCRIPT_NAME']);
+$nav=[['index.php','Overview','▦'],['classes.php','Classes','▤'],['categories.php','Categories','◫'],['trainers.php','Trainers','♟'],['plans.php','Plans','◆'],['bookings.php','Bookings','▣'],['memberships.php','Memberships','◉'],['members.php','Members','♙'],['messages.php','Messages','✉']];
+?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= h($admin_title) ?> | IRONFIT Admin</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/premium.css"><script defer src="../assets/js/main.js"></script></head>
+<body class="admin-body"><a class="skip-link" href="#admin-main">Skip to content</a><div class="admin-shell"><aside class="admin-sidebar"><a class="brand" href="../index.php"><span class="brand-icon">✦</span> IRON<span>FIT</span></a><p class="admin-side-label">GYM MANAGEMENT</p><nav aria-label="Admin navigation"><?php foreach($nav as $n): ?><a class="<?= $admin_page===$n[0]?'selected':'' ?>" href="<?= h($n[0]) ?>"><span aria-hidden="true"><?= $n[2] ?></span><?= h($n[1]) ?></a><?php endforeach; ?></nav><a class="back-to-site" href="../index.php">← Return to website</a></aside><main id="admin-main" class="admin-main"><header class="admin-top"><div><p class="eyebrow dark">CONTROL PANEL</p><h1><?= h($admin_title) ?></h1></div><div><span><?= h(current_user()['full_name']) ?></span><form method="post" action="../logout.php" class="inline-form"><?= csrf_field() ?><button class="btn btn-outline-dark btn-sm" type="submit">Logout</button></form></div></header>
+<?php foreach(flashes() as $m): ?><div class="admin-alert <?= h($m['type']) ?>" role="status"><?= h($m['message']) ?></div><?php endforeach; ?>

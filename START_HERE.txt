@@ -1,0 +1,10 @@
+IRONFIT - Gym Membership & Class Booking Website
+
+1) Install and open XAMPP.
+2) Put this entire folder in C:\xampp\htdocs\ and rename the folder to IRONFIT_Gym_Management.
+3) Start Apache and MySQL.
+4) Import database/ironfit.sql using http://localhost/phpmyadmin/ (first setup only).
+5) Open http://localhost/IRONFIT_Gym_Management/
+
+The SQL file resets the demo records every time it is imported.
+README.md contains full instructions and screenshots.

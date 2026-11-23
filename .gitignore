@@ -1,0 +1,25 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+includes/config.local.php
+
+# IDE / operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary output and package folders
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+node_modules/
+vendor/
+
+# Private or exported data
+backups/
+private/
+*.sql.gz

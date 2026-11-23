@@ -1,0 +1,7 @@
+<?php
+require_once __DIR__.'/../includes/functions.php';require_admin();$admin_title='Manage classes';
+$classes=rows("SELECT cl.*,cat.name AS category,tr.full_name AS trainer,(SELECT COUNT(*) FROM bookings b WHERE b.class_id=cl.id AND b.status='booked') AS booked FROM classes cl JOIN categories cat ON cat.id=cl.category_id JOIN trainers tr ON tr.id=cl.trainer_id ORDER BY cl.starts_at DESC");
+include __DIR__.'/../includes/admin_header.php';
+?>
+<div class="admin-panel"><div class="panel-title"><h2>Gym classes (<?= count($classes) ?>)</h2><a class="btn btn-gold btn-sm" href="class-form.php">+ Add class</a></div><div class="table-wrap"><table><thead><tr><th>Class</th><th>Category</th><th>Trainer</th><th>Schedule</th><th>Booked</th><th>Actions</th></tr></thead><tbody><?php foreach($classes as $c): ?><tr><td><strong><?= h($c['title']) ?></strong><br><small><?= $c['is_active']?'Visible':'Hidden' ?></small></td><td><?= h($c['category']) ?></td><td><?= h($c['trainer']) ?></td><td><?= date_fmt($c['starts_at']) ?><br><?= time_fmt($c['starts_at']) ?></td><td><?= (int)$c['booked'] ?>/<?= (int)$c['capacity'] ?></td><td class="actions"><a href="class-form.php?id=<?= (int)$c['id'] ?>">Edit</a><form method="post" action="class-delete.php" data-confirm="Delete this class and its bookings? This cannot be undone."><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$c['id'] ?>"><button class="danger-link" type="submit">Delete</button></form></td></tr><?php endforeach; ?></tbody></table></div></div>
+<?php include __DIR__.'/../includes/admin_footer.php'; ?>
