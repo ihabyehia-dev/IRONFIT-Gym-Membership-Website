@@ -4,6 +4,8 @@ A full-stack gym management website developed as a **CMPS246 Web Programming** u
 
 ![IRONFIT homepage preview](docs/screenshots/homepage.jpg)
 
+[Watch the project walkthrough (MP4)](WhatsApp%20Video%202026-11-23%20at%204.25.52%20PM.mp4)
+
 ## Project overview
 
 Members can register, sign in, select a demo membership plan, reserve available classes, and view their upcoming bookings. Visitors can explore training categories and trainers or send a message through the contact form. Administrators have their own dashboard to manage the gym's data.
@@ -28,7 +30,7 @@ Members can register, sign in, select a demo membership plan, reserve available 
 | Area | Stack |
 | --- | --- |
 | Frontend | HTML5, CSS3, vanilla JavaScript |
-| Backend | PHP 8+ with PDO |
+| Backend | PHP 8.1+ with PDO MySQL |
 | Database | MySQL / MariaDB |
 | Local environment | XAMPP (Apache and MySQL) |
 

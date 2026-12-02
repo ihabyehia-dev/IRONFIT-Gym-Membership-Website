@@ -6,7 +6,7 @@ function db(): PDO { global $pdo; return $pdo; }
 function rows(string $sql, array $params = []): array { $st = db()->prepare($sql); $st->execute($params); return $st->fetchAll(); }
 function one(string $sql, array $params = []): array|false { $st = db()->prepare($sql); $st->execute($params); return $st->fetch(); }
 function execute_sql(string $sql, array $params = []): int { $st = db()->prepare($sql); $st->execute($params); return $st->rowCount(); }
-function money(float|string $price): string { return '$' . number_format((float)$price, 0); }
+function money(float|string $price): string { return '$' . number_format((float)$price, 2); }
 function date_fmt(string $date): string { return date('D, M j, Y', strtotime($date)); }
 function time_fmt(string $date): string { return date('g:i A', strtotime($date)); }
 function current_user(): array|false { return $_SESSION['user'] ?? false; }
